@@ -298,14 +298,32 @@ body.touch #toast { bottom: 31%; } body.touch #warn { bottom: 44%; }
 #title .tleft{justify-content:flex-end;align-items:flex-start}
 #title #mp,#title #pick{background:rgba(18,12,8,.55);border-radius:26px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 12px 30px rgba(0,0,0,.42)}
 #title #mp{padding:14px 18px}
-#title #pick{position:absolute;left:50%;bottom:calc(2.2vh + env(safe-area-inset-bottom));transform:translateX(-50%);padding:10px 16px 14px}
+#title #pick{position:absolute;left:50%;bottom:calc(1.8vh + env(safe-area-inset-bottom));transform:translateX(-50%);padding:8px 14px 10px}
+#title #pickname{font-size:34px;margin-bottom:5px}
+#title #pick .ph{font-size:11px;letter-spacing:3px;margin-bottom:5px}
+#title #picks{padding:5px 12px 4px;gap:10px}
+#title .pk{width:56px;height:56px;border-width:4px}
+#title #facebar{margin-top:4px !important;gap:6px !important}
+#title #facebar label,#title #facebar button{font-size:12px !important;padding:4px 10px !important;border-width:2px !important}
 @media (max-height:520px) and (orientation:landscape){
   #title #mp{padding:8px 12px}
   #title #pick{padding:6px 12px 8px;bottom:calc(1vh + env(safe-area-inset-bottom))}
+  #title #pickname{font-size:24px;margin-bottom:4px}
+  #title #pick .ph{font-size:9px;letter-spacing:2px;margin-bottom:3px}
+  #title #picks{padding:4px 10px 4px;gap:8px}
+  #title .pk{width:42px;height:42px;border-width:3px}
+  #title #facebar{margin-top:3px !important}
+  #title #facebar label,#title #facebar button{font-size:10px !important;padding:3px 8px !important}
 }
 @media (max-aspect-ratio:6/5){
   #title{justify-content:flex-end;gap:1.6vw;padding:0 0 calc(2.2vh + env(safe-area-inset-bottom))}
   #title #pick{position:static;left:auto;bottom:auto;transform:none;margin:0;padding:2.2vw 3vw 2.6vw;border-radius:22px}
+  #title #pickname{font-size:8vw;margin-bottom:2.4vw}
+  #title #pick .ph{font-size:2.8vw;letter-spacing:.8vw;margin-bottom:2vw}
+  #title #picks{padding:2.4vw 3vw 2vw;gap:2.2vw}
+  #title .pk{width:11.6vw;height:11.6vw;border-width:3px}
+  #title #facebar{margin-top:2.4vw !important;gap:2vw !important}
+  #title #facebar label,#title #facebar button{font-size:max(10px,2.8vw) !important;padding:1.6vw 3vw !important;border-width:2px !important}
   #title #mp{padding:2.4vw 3vw;border-radius:22px}
   #hero::after{background-position:center 14%}
 }
