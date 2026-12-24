@@ -5354,9 +5354,9 @@ float neckW = 0.0;
 var N=700,RANGE=56,H=50,arr=new Float32Array(N*3),spd=new Float32Array(N),ph=new Float32Array(N),amp=new Float32Array(N),i;
 for(i=0;i<N;i++){arr[i*3]=(Math.random()*2-1)*RANGE;arr[i*3+1]=Math.random()*H-10;arr[i*3+2]=(Math.random()*2-1)*RANGE;spd[i]=2.4+Math.random()*4.4;ph[i]=Math.random()*6.283;amp[i]=.35+Math.random()*.95}
 var geo=new TH.BufferGeometry();geo.setAttribute("position",new TH.BufferAttribute(arr,3));
-var cv=document.createElement("canvas");cv.width=cv.height=64;var g2=cv.getContext("2d");var rg=g2.createRadialGradient(32,32,0,32,32,32);rg.addColorStop(0,"rgba(255,255,255,1)");rg.addColorStop(.4,"rgba(255,255,255,.9)");rg.addColorStop(1,"rgba(255,255,255,0)");g2.fillStyle=rg;g2.fillRect(0,0,64,64);
-var stex=new TH.CanvasTexture(cv);
-var smat=new TH.PointsMaterial({map:stex,size:.17,sizeAttenuation:true,transparent:true,opacity:.95,depthWrite:false,color:16777215,fog:false,toneMapped:false});
+var sz=new Float32Array(N);for(i=0;i<N;i++)sz[i]=.42+Math.random()*.8;
+geo.setAttribute("aSize",new TH.BufferAttribute(sz,1));
+var smat=new TH.ShaderMaterial({vertexShader:"attribute float aSize; varying float vS; void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);vS=aSize;gl_PointSize=clamp(aSize*300.0/max(-mv.z,0.6),1.5,28.0);gl_Position=projectionMatrix*mv;}",fragmentShader:"varying float vS; void main(){float d=length(gl_PointCoord-0.5)*2.0;float a=smoothstep(1.0,0.38,d)*clamp(vS*.55+.35,0.5,0.95);if(a<0.01)discard;gl_FragColor=vec4(1.0,1.0,1.0,a);}",transparent:true,depthWrite:false,depthTest:true,fog:false});
 var snow=new TH.Points(geo,smat);snow.frustumCulled=false;snow.renderOrder=8;YI.add(snow);
 var sd=20261225;var rnd=function(){sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
 var Ntr=TR.N,tmp=new TH.Vector3(),spots=[],k,side;
