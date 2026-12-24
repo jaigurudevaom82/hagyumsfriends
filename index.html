@@ -5484,9 +5484,9 @@ sDum.position.set(sPos[a3],sPos[a3+1],sPos[a3+2]);sDum.rotation.y=wt*.9+sPh[i2];
 }
 snow.instanceMatrix.needsUpdate=true;
 if(YI.fog){YI.fog.color.lerp(coldFog,kFog);YI.fog.density*=.86}
-if(jr){jr.color.lerp(coldSky,.55);jr.groundColor.lerp(coldGnd,.55);jr.intensity=jr.intensity*1.05+.12}
-if(Ls){Ls.color.lerp(coldSun,.55);Ls.intensity*=1.04}
-if(YI.environmentIntensity!=null)YI.environmentIntensity*=1.05;
+if(jr){jr.color.lerp(coldSky,.55);jr.groundColor.lerp(coldGnd,.55);if(jr._wi!==jr.intensity){jr.intensity=jr.intensity*1.05+.12;jr._wi=jr.intensity}}
+if(Ls){Ls.color.lerp(coldSun,.55);if(Ls._wi!==Ls.intensity){Ls.intensity*=1.04;Ls._wi=Ls.intensity}}
+if(YI.environmentIntensity!=null&&YI._wiE!==YI.environmentIntensity){YI.environmentIntensity*=1.05;YI._wiE=YI.environmentIntensity}
 };
 }catch(e){console.warn("winter",e);return null}}
 
