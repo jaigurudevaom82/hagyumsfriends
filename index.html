@@ -5356,7 +5356,7 @@ for(i=0;i<N;i++){arr[i*3]=(Math.random()*2-1)*RANGE;arr[i*3+1]=Math.random()*H-1
 var geo=new TH.BufferGeometry();geo.setAttribute("position",new TH.BufferAttribute(arr,3));
 var cv=document.createElement("canvas");cv.width=cv.height=64;var g2=cv.getContext("2d");var rg=g2.createRadialGradient(32,32,0,32,32,32);rg.addColorStop(0,"rgba(255,255,255,1)");rg.addColorStop(.4,"rgba(255,255,255,.9)");rg.addColorStop(1,"rgba(255,255,255,0)");g2.fillStyle=rg;g2.fillRect(0,0,64,64);
 var stex=new TH.CanvasTexture(cv);
-var smat=new TH.PointsMaterial({map:stex,size:.15,sizeAttenuation:true,transparent:true,opacity:.95,depthWrite:false,color:16777215,fog:false,toneMapped:false});
+var smat=new TH.PointsMaterial({map:stex,size:.17,sizeAttenuation:true,transparent:true,opacity:.95,depthWrite:false,color:16777215,fog:false,toneMapped:false});
 var snow=new TH.Points(geo,smat);snow.frustumCulled=false;snow.renderOrder=8;YI.add(snow);
 var sd=20261225;var rnd=function(){sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
 var Ntr=TR.N,tmp=new TH.Vector3(),spots=[],k,side;
@@ -5427,11 +5427,9 @@ arr[a3+1]-=spd[i2]*dt;
 arr[a3]+=(Math.sin(wt*.8+ph[i2])*amp[i2]+.9)*dt;
 arr[a3+2]+=Math.cos(wt*.65+ph[i2])*amp[i2]*.7*dt;
 var dy=arr[a3+1]-py;
-if(dy<-16)arr[a3+1]+=H;else if(dy>H-16)arr[a3+1]-=H;
-var dx=arr[a3]-px;
-if(dx<-RANGE)arr[a3]+=2*RANGE;else if(dx>RANGE)arr[a3]-=2*RANGE;
-var dz=arr[a3+2]-pz;
-if(dz<-RANGE)arr[a3+2]+=2*RANGE;else if(dz>RANGE)arr[a3+2]-=2*RANGE;
+if(dy<-16){do{arr[a3+1]+=H;dy+=H}while(dy<-16)}else if(dy>H-16){do{arr[a3+1]-=H;dy-=H}while(dy>H-16)}
+var dx=(arr[a3]-px+RANGE)%(2*RANGE);if(dx<0)dx+=2*RANGE;arr[a3]=px+dx-RANGE;
+var dz=(arr[a3+2]-pz+RANGE)%(2*RANGE);if(dz<0)dz+=2*RANGE;arr[a3+2]=pz+dz-RANGE;
 }
 geo.attributes.position.needsUpdate=true;
 if(YI.fog){YI.fog.color.lerp(coldFog,kFog);YI.fog.density*=.86}
